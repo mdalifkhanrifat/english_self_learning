@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ইংরেজি রিডিং - Study Plan Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, 'Noto Sans Bengali', Arial, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .progress-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .phase-section {
+            margin-bottom: 40px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .phase-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .phase-header:hover {
+            opacity: 0.95;
+        }
+
+        .phase-header h2 {
+            font-size: 24px;
+        }
+
+        .phase-body {
+            padding: 25px;
+            background: white;
+        }
+
+        .week-item {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .week-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .week-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .week-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .week-item.completed {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+            opacity: 0.8;
+        }
+
+        .week-item.completed .week-title {
+            text-decoration: line-through;
+            color: #4caf50;
+        }
+
+        .topics-list {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .topic-item {
+            padding: 10px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+        }
+
+        .topic-item.checked {
+            background: #e8f5e9;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .daily-routine {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .daily-routine h3 {
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+
+        .routine-time {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .btn-reset {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px auto;
+            display: block;
+            transition: background 0.3s;
+        }
+
+        .btn-reset:hover {
+            background: #d32f2f;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe9a6 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .tips-section h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .stat-card {
+                padding: 20px;
+            }
+            
+            .week-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 ইংরেজি রিডিং - ১২ সপ্তাহের Study Plan</h1>
+            <p>38 Topics | Grammar থেকে Critical Reading পর্যন্ত Complete Journey</p>
+        </div>
+
+        <div class="progress-overview">
+            <div class="stat-card">
+                <div class="stat-label">Total Weeks</div>
+                <div class="stat-number" id="totalWeeks">12</div>
+                <div class="stat-label">সপ্তাহ</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Completed</div>
+                <div class="stat-number" id="completedWeeks">0</div>
+                <div class="stat-label">সম্পন্ন</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Remaining</div>
+                <div class="stat-number" id="remainingWeeks">12</div>
+                <div class="stat-label">বাকি</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Progress</div>
+                <div class="stat-number" id="progressPercent">0%</div>
+                <div class="stat-label">সম্পূর্ণ</div>
+            </div>
+        </div>
+
+        <div style="padding: 0 30px;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 0%;">0%</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="daily-routine">
+                <h3>📅 প্রতিদিনের Routine (30-45 মিনিট)</h3>
+                <div class="routine-time">
+                    <strong>সকাল (15 মিনিট):</strong><br>
+                    দিনের topic পড়ো → Examples বুঝো → Key points নোট করো
+                </div>
+                <div class="routine-time">
+                    <strong>দুপুর (15 মিনিট):</strong><br>
+                    Real text থেকে 5টি বাক্য নাও → Topic apply করো → Patterns খোঁজো
+                </div>
+                <div class="routine-time">
+                    <strong>রাত (15 মিনিট):</strong><br>
+                    আজ + গতকাল review → নিজে 3টি example লিখো → কাল কী শিখবে check
+                </div>
+            </div>
+
+            <!-- Phase 1 -->
+            <div class="phase-section">
+                <div class="phase-header">
+                    <h2>🔷 Phase 1: Foundation (সপ্তাহ 1-4)</h2>
+                    <span style="font-size: 24px;">📖</span>
+                </div>
+                <div class="phase-body">
+                    <p style="margin-bottom: 20px;"><strong>লক্ষ্য:</strong> Grammar foundation ও বাক্য বিশ্লেষণ</p>
+
+                    <!-- Week 1 -->
+                    <div class="week-item" data-week="1">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 1 - বাক্যের Structure</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week1" onchange="toggleWeek(1)">
+                                <label for="week1">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 1: Subject, Verb, Object চেনা</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 2: Simple, Complex, Compound sentences</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Practice: Newspaper থেকে 10টি বাক্য analyze</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 2 -->
+                    <div class="week-item" data-week="2">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 2 - Tenses ও Time</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week2" onchange="toggleWeek(2)">
+                                <label for="week2">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 3: 12টি Tenses identify করা</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 4: Time expressions (since, for, ago)</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Practice: Article থেকে tenses খুঁজে বের করো</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 3 -->
+                    <div class="week-item" data-week="3">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 3 - Phrases & Clauses</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week3" onchange="toggleWeek(3)">
+                                <label for="week3">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 5-7: Noun/Verb/Prepositional Phrases</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 8: Clauses (Main & Subordinate)</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Practice: Long sentences ভাঙতে শেখো</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 4 -->
+                    <div class="week-item" data-week="4">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 4 - Advanced Grammar</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week4" onchange="toggleWeek(4)">
+                                <label for="week4">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 9-12: Conditionals, Passive, Modals, Reported Speech</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>সপ্তাহান্তে: Phase 1 এর সব topics revision</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Self-test: Simple article পড়ে সব বুঝতে পারি?</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="phase-section">
+                <div class="phase-header">
+                    <h2>🔷 Phase 2: Comprehension Skills (সপ্তাহ 5-8)</h2>
+                    <span style="font-size: 24px;">🎯</span>
+                </div>
+                <div class="phase-body">
+                    <p style="margin-bottom: 20px;"><strong>লক্ষ্য:</strong> Critical reading ও deeper understanding</p>
+
+                    <!-- Week 5 -->
+                    <div class="week-item" data-week="5">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 5 - Context & Vocabulary</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week5" onchange="toggleWeek(5)">
+                                <label for="week5">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 13-14: Context থেকে meaning, Unknown words handle</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 15: Synonyms & Antonyms spot করা</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Practice: Dictionary ছাড়া article পড়ো</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 6 -->
+                    <div class="week-item" data-week="6">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 6 - Reading Strategies</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week6" onchange="toggleWeek(6)">
+                                <label for="week6">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 16-19: Skimming, Scanning, Main Idea, Supporting Details</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Practice: 5 মিনিটে article এর essence ধরো</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 7 -->
+                    <div class="week-item" data-week="7">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 7 - Critical Analysis Part A</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week7" onchange="toggleWeek(7)">
+                                <label for="week7">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 20-24: Fact vs Opinion, Inference, Conclusion, Cause-Effect, Compare-Contrast</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Practice: Editorial analysis করো</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 8 -->
+                    <div class="week-item" data-week="8">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 8 - Critical Analysis Part B</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week8" onchange="toggleWeek(8)">
+                                <label for="week8">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 25-29: Author's Purpose, Tone, Bias, Arguments, Evidence</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>সপ্তাহান্তে: Phase 2 revision + complex article পড়ো</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="phase-section">
+                <div class="phase-header">
+                    <h2>🔷 Phase 3: Mastery & Application (সপ্তাহ 9-12)</h2>
+                    <span style="font-size: 24px;">🏆</span>
+                </div>
+                <div class="phase-body">
+                    <p style="margin-bottom: 20px;"><strong>লক্ষ্য:</strong> সব integrate করে mastery অর্জন</p>
+
+                    <!-- Week 9 -->
+                    <div class="week-item" data-week="9">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 9 - Universal Method</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week9" onchange="toggleWeek(9)">
+                                <label for="week9">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Topic 30-38: Advanced Structures + Universal Reading Method</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Practice: 5টি প্রশ্ন method মুখস্থ করো</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>বিভিন্ন ধরনের text practice</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 10 -->
+                    <div class="week-item" data-week="10">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 10 - Integration</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week10" onchange="toggleWeek(10)">
+                                <label for="week10">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>পুরো article পড়ো - সব rules একসাথে apply করো</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Detailed notes নাও</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>নিজে নিজে summary লিখো</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 11 -->
+                    <div class="week-item" data-week="11">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 11 - Speed Building</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week11" onchange="toggleWeek(11)">
+                                <label for="week11">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>প্রতিদিন 3টি article - সময় মেপে পড়ো</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Comprehension test নিজে নিজে</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Reading speed track করো</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 12 -->
+                    <div class="week-item" data-week="12">
+                        <div class="week-header">
+                            <div class="week-title">সপ্তাহ 12 - Complete Revision & Mastery</div>
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="week12" onchange="toggleWeek(12)">
+                                <label for="week12">Complete</label>
+                            </div>
+                        </div>
+                        <div class="topics-list">
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>পুরো guide একবার review করো</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Weak areas identify ও strengthen করো</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Difficult texts confidently tackle করো</span>
+                            </div>
+                            <div class="topic-item">
+                                <input type="checkbox" onchange="updateProgress()">
+                                <span>Final self-assessment complete</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips-section">
+                <h3>⚠️ মনে রাখবে</h3>
+                <ul style="line-height: 2;">
+                    <li>✓ প্রতিদিন 30-45 মিনিট - consistency is key!</li>
+                    <li>✓ শুধু পড়বে না, real text-এ practice করবে</li>
+                    <li>✓ নিয়মিত revision করবে</li>
+                    <li>✓ Dictionary-তে আটকে থাকবে না</li>
+                    <li>✓ হাল ছেড়ে দেবে না - ধৈর্য রাখো!</li>
+                </ul>
+            </div>
+
+            <button class="btn-reset" onclick="resetProgress()">🔄 Reset All Progress</button>
+        </div>
+    </div>
+
+    <script>
+        // Load saved progress from localStorage
+        function loadProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach((checkbox, index) => {
+                const saved = localStorage.getItem(`checkbox_${index}`);
+                if (saved === 'true') {
+                    checkbox.checked = true;
+                    if (checkbox.closest('.topic-item')) {
+                        checkbox.closest('.topic-item').classList.add('checked');
+                    }
+                }
+            });
+            updateProgress();
+        }
+
+        // Save checkbox state
+        function saveCheckbox(checkbox, index) {
+            localStorage.setItem(`checkbox_${index}`, checkbox.checked);
+        }
+
+        // Toggle week completion
+        function toggleWeek(weekNum) {
+            const weekItem = document.querySelector(`[data-week="${weekNum}"]`);
+            const checkbox = document.getElementById(`week${weekNum}`);
+            
+            if (checkbox.checked) {
+                weekItem.classList.add('completed');
+                // Check all topics in this week
+                const topicCheckboxes = weekItem.querySelectorAll('.topic-item input[type="checkbox"]');
+                topicCheckboxes.forEach(cb => {
+                    cb.checked = true;
+                    cb.closest('.topic-item').classList.add('checked');
+                });
+            } else {
+                weekItem.classList.remove('completed');
+                // Uncheck all topics in this week
+                const topicCheckboxes = weekItem.querySelectorAll('.topic-item input[type="checkbox"]');
+                topicCheckboxes.forEach(cb => {
+                    cb.checked = false;
+                    cb.closest('.topic-item').classList.remove('checked');
+                });
+            }
+            updateProgress();
+        }
+
+        // Update progress statistics
+        function updateProgress() {
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            const weekCheckboxes = document.querySelectorAll('[id^="week"]');
+            
+            // Save all checkboxes
+            allCheckboxes.forEach((checkbox, index) => {
+                saveCheckbox(checkbox, index);
+                if (checkbox.closest('.topic-item') && checkbox.checked) {
+                    checkbox.closest('.topic-item').classList.add('checked');
+                } else if (checkbox.closest('.topic-item')) {
+                    checkbox.closest('.topic-item').classList.remove('checked');
+                }
+            });
+
+            const completedWeeks = Array.from(weekCheckboxes).filter(cb => cb.checked).length;
+            const totalWeeks = 12;
+            const remainingWeeks = totalWeeks - completedWeeks;
+            const progressPercent = Math.round((completedWeeks / totalWeeks) * 100);
+
+            document.getElementById('completedWeeks').textContent = completedWeeks;
+            document.getElementById('remainingWeeks').textContent = remainingWeeks;
+            document.getElementById('progressPercent').textContent = progressPercent + '%';
+            document.getElementById('progressBar').style.width = progressPercent + '%';
+            document.getElementById('progressBar').textContent = progressPercent + '%';
+        }
+
+        // Reset all progress
+        function resetProgress() {
+            if (confirm('সব progress reset করতে চাও? এটা undo করা যাবে না!')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        // Add event listeners to all checkboxes
+        document.querySelectorAll('.topic-item input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    this.closest('.topic-item').classList.add('checked');
+                } else {
+                    this.closest('.topic-item').classList.remove('checked');
+                }
+                updateProgress();
+            });
+        });
+
+        // Load progress on page load
+        window.addEventListener('load', loadProgress);
+    </script>
+</body>
+</html>
